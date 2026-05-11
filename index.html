@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Propuesta Económica WeSpeak para MKKO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#121313;
+      --paper:#f5efe6;
+      --paper-2:#fffaf2;
+      --line:rgba(18,19,19,.13);
+      --muted:#69645e;
+      --dark:#151514;
+      --dark-2:#22201d;
+      --gold:#c6954b;
+      --green:#4d6657;
+      --teal:#316f73;
+      --coral:#a94c42;
+      --blue:#27374d;
+      --shadow:0 24px 70px rgba(18,19,19,.14);
+      --soft-shadow:0 14px 34px rgba(18,19,19,.10);
+      --radius:8px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:'Montserrat',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.45;
+      z-index:0;
+      background-image:
+        linear-gradient(rgba(18,19,19,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18,19,19,.045) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom, #000, transparent 85%);
+    }
+    .deck{
+      width:100%;
+      overflow:hidden;
+      position:relative;
+      z-index:1;
+    }
+    .progress{
+      position:fixed;
+      top:0;
+      left:0;
+      height:4px;
+      width:0%;
+      background:linear-gradient(90deg,var(--gold),var(--teal),var(--coral));
+      z-index:50;
+    }
+    .nav{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:16px;
+      z-index:40;
+      display:flex;
+      gap:6px;
+      padding:7px;
+      background:rgba(255,250,242,.78);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      border:1px solid var(--line);
+      border-radius:999px;
+      box-shadow:0 16px 40px rgba(18,19,19,.12);
+      max-width:calc(100% - 24px);
+      overflow:auto;
+    }
+    .nav a{
+      color:var(--ink);
+      text-decoration:none;
+      font-size:.68rem;
+      font-weight:900;
+      letter-spacing:0;
+      text-transform:uppercase;
+      padding:9px 12px;
+      border-radius:999px;
+      white-space:nowrap;
+      transition:background .25s ease,color .25s ease,transform .25s ease;
+    }
+    .nav a:hover{background:var(--dark);color:#fff;transform:translateY(-1px)}
+    section{
+      min-height:100vh;
+      min-height:100svh;
+      padding:72px clamp(22px,5vw,76px) 96px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      border-bottom:1px solid var(--line);
+    }
+    .inner{
+      width:min(1200px,100%);
+      margin:0 auto;
+      position:relative;
+      z-index:2;
+    }
+    .dark{
+      background:
+        linear-gradient(135deg, rgba(198,149,75,.12), transparent 36%),
+        linear-gradient(180deg, var(--dark), #0f1010);
+      color:#fff;
+    }
+    .white{background:var(--paper-2)}
+    .soft{background:#e9e0d2}
+    .green{background:#eef2ed}
+    .split{
+      display:grid;
+      grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+      gap:56px;
+      align-items:center;
+    }
+    .split.flip{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+    .center{text-align:center}
+    .center .lead,.center h1,.center h2{margin-left:auto;margin-right:auto}
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--gold);
+      font-size:.74rem;
+      font-weight:900;
+      letter-spacing:0;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    .kicker:before{
+      content:"";
+      width:34px;
+      height:2px;
+      background:currentColor;
+      display:inline-block;
+    }
+    h1,h2,h3,p{margin:0;letter-spacing:0}
+    h1{
+      font-size:6rem;
+      line-height:.92;
+      font-weight:900;
+      max-width:1040px;
+    }
+    h2{
+      font-size:4.35rem;
+      line-height:.97;
+      font-weight:900;
+      max-width:980px;
+    }
+    h3{
+      font-size:1.65rem;
+      line-height:1.08;
+      font-weight:900;
+    }
+    .lead{
+      font-size:1.32rem;
+      line-height:1.42;
+      color:var(--muted);
+      font-weight:600;
+      max-width:760px;
+      margin-top:22px;
+    }
+    .dark .lead{color:rgba(255,255,255,.72)}
+    .eyebrow-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:28px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 13px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,250,242,.72);
+      color:var(--ink);
+      font-size:.78rem;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .dark .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+    .chip:before{
+      content:"";
+      width:7px;
+      height:7px;
+      background:var(--gold);
+      border-radius:50%;
+    }
+    .grid{display:grid;gap:18px}
+    .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{
+      background:rgba(255,250,242,.86);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:var(--soft-shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .card h3{font-size:1.35rem}
+    .card p{
+      color:var(--muted);
+      line-height:1.55;
+      font-size:.98rem;
+      margin-top:12px;
+      font-weight:600;
+    }
+    .dark .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:none}
+    .dark .card p{color:rgba(255,255,255,.68)}
+    .accent-line{
+      position:absolute;
+      left:0;
+      top:0;
+      height:4px;
+      width:100%;
+      background:linear-gradient(90deg,var(--gold),var(--teal),var(--coral));
+    }
+    .reveal{
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+      transition-delay:var(--d,0s);
+    }
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .float{animation:float 7s ease-in-out infinite}
+    .float.slow{animation-duration:9s}
+    .float.fast{animation-duration:5.8s}
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+    @keyframes scan{
+      0%{transform:translateX(-100%)}
+      100%{transform:translateX(100%)}
+    }
+    @keyframes slideTrack{
+      0%{transform:translateX(0)}
+      100%{transform:translateX(-50%)}
+    }
+    @keyframes pulse{
+      0%,100%{opacity:.58;transform:scale(1)}
+      50%{opacity:1;transform:scale(1.05)}
+    }
+    @keyframes progressFill{
+      0%{width:0}
+      100%{width:100%}
+    }
+
+    /* Mockups */
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+      gap:48px;
+      align-items:center;
+    }
+    .hero-stage{
+      min-height:620px;
+      position:relative;
+      perspective:1400px;
+    }
+    .browser{
+      border:1px solid rgba(18,19,19,.16);
+      background:#f9f3ea;
+      border-radius:8px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .dark .browser{border-color:rgba(255,255,255,.14);box-shadow:0 28px 80px rgba(0,0,0,.36)}
+    .browser-top{
+      height:38px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:0 13px;
+      background:#fffaf2;
+    }
+    .dark .browser-top{background:#1f1d1a;border-color:rgba(255,255,255,.1)}
+    .dot{width:9px;height:9px;border-radius:50%;background:#d7cbb9}
+    .dot:nth-child(2){background:#c6954b}
+    .dot:nth-child(3){background:#316f73}
+    .url{
+      margin-left:8px;
+      height:20px;
+      flex:1;
+      border-radius:999px;
+      background:rgba(18,19,19,.06);
+    }
+    .browser-body{padding:22px;position:relative}
+    .web-hero{
+      min-height:300px;
+      background:linear-gradient(135deg,#171615,#31332e);
+      color:#fff;
+      padding:30px;
+      border-radius:8px;
+      overflow:hidden;
+      position:relative;
+    }
+    .web-hero:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+      transform:translateX(-100%);
+      animation:scan 6s ease-in-out infinite;
+    }
+    .web-nav{
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+      margin-bottom:54px;
+      position:relative;
+      z-index:2;
+    }
+    .web-nav span{
+      width:66px;
+      height:9px;
+      border-radius:999px;
+      background:rgba(255,255,255,.26);
+    }
+    .web-title{
+      position:relative;
+      z-index:2;
+      width:74%;
+      height:64px;
+      background:linear-gradient(90deg,#fff,#c6954b);
+      border-radius:6px;
+      margin-bottom:14px;
+    }
+    .web-copy{
+      position:relative;
+      z-index:2;
+      width:52%;
+      height:12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.54);
+      box-shadow:0 22px 0 rgba(255,255,255,.26);
+    }
+    .web-modules{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .web-module{
+      min-height:92px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fffaf2;
+      padding:14px;
+    }
+    .web-module b{display:block;font-size:.74rem;text-transform:uppercase;color:var(--gold)}
+    .web-module span{display:block;height:9px;background:#d9d0c2;border-radius:999px;margin-top:14px}
+    .hero-browser{
+      position:absolute;
+      width:76%;
+      left:0;
+      top:28px;
+      transform:rotateY(-12deg) rotateX(4deg);
+    }
+    .mini-phone{
+      width:230px;
+      border-radius:30px;
+      padding:12px;
+      background:#111;
+      box-shadow:0 30px 70px rgba(0,0,0,.36);
+      position:absolute;
+      right:20px;
+      top:210px;
+      z-index:3;
+    }
+    .phone-screen{
+      min-height:430px;
+      border-radius:22px;
+      background:#fffaf2;
+      padding:18px;
+      overflow:hidden;
+    }
+    .phone-bar{width:78px;height:5px;background:#d7cbb9;border-radius:999px;margin:0 auto 22px}
+    .reel-frame{
+      height:232px;
+      background:linear-gradient(160deg,#283b3c,#111);
+      border-radius:8px;
+      position:relative;
+      overflow:hidden;
+      color:#fff;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+    }
+    .reel-frame:before{
+      content:"";
+      position:absolute;
+      inset:12px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:6px;
+    }
+    .play{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.9);
+      color:#111;
+      font-weight:900;
+      margin-bottom:42px;
+      position:relative;
+      z-index:2;
+    }
+    .caption-pill{
+      position:relative;
+      z-index:2;
+      display:inline-flex;
+      align-self:flex-start;
+      padding:7px 10px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:999px;
+      font-size:.68rem;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .lead-card{
+      position:absolute;
+      left:74px;
+      bottom:34px;
+      width:340px;
+      background:#fffaf2;
+      color:var(--ink);
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:18px;
+      box-shadow:0 24px 60px rgba(0,0,0,.22);
+      z-index:4;
+    }
+    .lead-card b{font-size:.8rem;text-transform:uppercase;color:var(--teal)}
+    .lead-card strong{display:block;font-size:1.45rem;margin-top:8px}
+    .lead-card .form-line{height:10px;background:#d9d0c2;border-radius:999px;margin-top:12px}
+    .lead-card .form-line.short{width:58%}
+    .price-mini{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:30px;
+    }
+    .price-mini div{
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.07);
+      border-radius:8px;
+      padding:15px;
+    }
+    .price-mini span{display:block;color:rgba(255,255,255,.58);font-size:.74rem;font-weight:800;text-transform:uppercase}
+    .price-mini strong{display:block;margin-top:6px;font-size:1.3rem}
+    .hub-board{
+      display:grid;
+      grid-template-columns:1fr 1.35fr 1fr;
+      gap:14px;
+      align-items:stretch;
+      margin-top:34px;
+    }
+    .hub-col{display:grid;gap:14px}
+    .hub-node{
+      min-height:140px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fffaf2;
+      padding:18px;
+      box-shadow:var(--soft-shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hub-node b{font-size:.76rem;color:var(--gold);text-transform:uppercase}
+    .hub-node strong{display:block;font-size:1.25rem;margin-top:8px}
+    .hub-node p{margin-top:8px;color:var(--muted);font-weight:600;line-height:1.45;font-size:.9rem}
+    .hub-center{
+      background:#111;
+      color:#fff;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      min-height:450px;
+    }
+    .hub-center .browser{width:92%;box-shadow:none}
+    .route-strip{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+    }
+    .route-step{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      min-height:140px;
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--soft-shadow);
+    }
+    .route-step:before{
+      content:attr(data-step);
+      position:absolute;
+      right:12px;
+      top:10px;
+      color:rgba(18,19,19,.12);
+      font-size:2.4rem;
+      font-weight:900;
+    }
+    .route-step h3{font-size:1.15rem}
+    .route-step p{font-size:.88rem;color:var(--muted);font-weight:600;line-height:1.45;margin-top:9px}
+    .workshop-board{
+      background:#141414;
+      border-radius:8px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      color:#fff;
+    }
+    .workshop-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .sticky{
+      min-height:118px;
+      background:#fffaf2;
+      color:var(--ink);
+      border-radius:8px;
+      padding:14px;
+      transform:rotate(var(--r,0deg));
+      box-shadow:0 16px 30px rgba(0,0,0,.15);
+    }
+    .sticky b{font-size:.74rem;color:var(--gold);text-transform:uppercase}
+    .sticky span{display:block;height:9px;background:#d9d0c2;border-radius:999px;margin-top:16px}
+    .doc-stack{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:30px;
+    }
+    .doc-mock{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      min-height:360px;
+      padding:24px;
+      box-shadow:var(--soft-shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .doc-mock:before{
+      content:"";
+      position:absolute;
+      left:0;top:0;right:0;height:8px;
+      background:linear-gradient(90deg,var(--gold),var(--green),var(--coral));
+    }
+    .doc-mock small{font-weight:900;color:var(--gold);text-transform:uppercase}
+    .doc-title{height:44px;background:#171615;border-radius:6px;margin-top:22px;width:76%}
+    .doc-lines{display:grid;gap:10px;margin-top:22px}
+    .doc-lines span{height:11px;border-radius:999px;background:#d9d0c2}
+    .doc-lines span:nth-child(2){width:86%}
+    .doc-lines span:nth-child(3){width:68%}
+    .swatches{display:flex;gap:10px;margin-top:26px}
+    .swatches span{width:42px;height:42px;border-radius:8px;border:1px solid var(--line)}
+    .swatches span:nth-child(1){background:#151514}
+    .swatches span:nth-child(2){background:#c6954b}
+    .swatches span:nth-child(3){background:#316f73}
+    .swatches span:nth-child(4){background:#a94c42}
+    .large-browser .browser-body{padding:18px}
+    .site-grid{
+      display:grid;
+      grid-template-columns:1.35fr .65fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    .site-panel{
+      border:1px solid var(--line);
+      background:#fffaf2;
+      border-radius:8px;
+      min-height:210px;
+      padding:18px;
+    }
+    .site-panel.dark-panel{background:#171615;color:#fff}
+    .form-mock{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:18px;
+    }
+    .input-mock{
+      height:42px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fff;
+      margin-top:10px;
+    }
+    .input-mock.short{width:70%}
+    .button-mock{
+      height:46px;
+      border-radius:8px;
+      margin-top:14px;
+      background:var(--gold);
+      position:relative;
+      overflow:hidden;
+    }
+    .button-mock:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+      transform:translateX(-100%);
+      animation:scan 3.8s ease-in-out infinite;
+    }
+    .lead-lab{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:22px;
+      align-items:center;
+    }
+    .queue{
+      display:grid;
+      gap:12px;
+    }
+    .queue-item{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:16px;
+      display:grid;
+      grid-template-columns:46px 1fr auto;
+      align-items:center;
+      gap:14px;
+      box-shadow:var(--soft-shadow);
+    }
+    .avatar{
+      width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--gold));
+    }
+    .queue-item b{display:block}
+    .queue-item span{display:block;color:var(--muted);font-size:.82rem;font-weight:700;margin-top:4px}
+    .score{
+      font-weight:900;
+      color:#fff;
+      background:var(--green);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:.8rem;
+    }
+    .episode-grid{
+      display:grid;
+      grid-template-columns:repeat(5, minmax(180px,1fr));
+      gap:14px;
+      margin-top:34px;
+    }
+    .episode{
+      min-height:300px;
+      border-radius:8px;
+      background:#111;
+      color:#fff;
+      border:1px solid rgba(255,255,255,.16);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      box-shadow:0 20px 50px rgba(0,0,0,.18);
+    }
+    .episode:nth-child(2){background:linear-gradient(160deg,#1a1a18,#4d6657)}
+    .episode:nth-child(3){background:linear-gradient(160deg,#1a1a18,#27374d)}
+    .episode:nth-child(4){background:linear-gradient(160deg,#1a1a18,#6e4b2b)}
+    .episode:nth-child(5){background:linear-gradient(160deg,#1a1a18,#652f2a)}
+    .episode:before{
+      content:"";
+      position:absolute;
+      inset:14px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:6px;
+    }
+    .episode .play{position:absolute;left:16px;top:16px;width:42px;height:42px}
+    .episode small{position:relative;z-index:2;color:var(--gold);font-weight:900;text-transform:uppercase}
+    .episode strong{position:relative;z-index:2;display:block;font-size:1.15rem;margin-top:8px}
+    .episode span{position:relative;z-index:2;color:rgba(255,255,255,.7);font-size:.82rem;font-weight:700;margin-top:8px}
+    .distribution-wall{
+      display:grid;
+      grid-template-columns:.8fr 1.1fr .9fr;
+      gap:20px;
+      align-items:center;
+      margin-top:34px;
+    }
+    .youtube-mock{
+      background:#111;
+      color:#fff;
+      border-radius:8px;
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .youtube-screen{
+      height:240px;
+      border-radius:8px;
+      background:linear-gradient(135deg,#27374d,#111);
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .video-progress{
+      position:absolute;
+      left:16px;
+      right:16px;
+      bottom:14px;
+      height:5px;
+      background:rgba(255,255,255,.22);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .video-progress:before{
+      content:"";
+      display:block;
+      height:100%;
+      background:var(--gold);
+      animation:progressFill 5s ease-in-out infinite;
+    }
+    .thumb-row{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    .thumb-row span{height:62px;border-radius:8px;background:rgba(255,255,255,.13)}
+    .vertical-stack{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+    }
+    .vertical{
+      width:116px;
+      height:230px;
+      border-radius:20px;
+      padding:9px;
+      background:#111;
+      box-shadow:var(--soft-shadow);
+      transform:translateY(var(--y,0));
+    }
+    .vertical .reel-frame{height:100%;border-radius:14px;padding:10px}
+    .vertical .play{width:32px;height:32px;margin-bottom:70px}
+    .linkedin-post{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:18px;
+      box-shadow:var(--soft-shadow);
+    }
+    .post-head{display:flex;gap:10px;align-items:center}
+    .post-logo{width:42px;height:42px;border-radius:8px;background:#316f73}
+    .post-lines{display:grid;gap:9px;margin-top:18px}
+    .post-lines span{height:10px;border-radius:999px;background:#d9d0c2}
+    .post-lines span:nth-child(2){width:86%}
+    .post-lines span:nth-child(3){width:58%}
+    .sales-stage{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      align-items:center;
+    }
+    .deck-mock{
+      height:360px;
+      background:#111;
+      border-radius:8px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      transform:rotate(-2deg);
+    }
+    .slide-page{
+      height:100%;
+      border-radius:8px;
+      background:#fffaf2;
+      padding:26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .slide-page .bar{height:12px;border-radius:999px;background:#c6954b;width:42%}
+    .slide-page .title{height:58px;border-radius:6px;background:#151514;margin-top:38px;width:72%}
+    .slide-page .media{position:absolute;right:26px;bottom:26px;width:44%;height:44%;background:#4d6657;border-radius:8px}
+    .whatsapp-card{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:18px;
+      box-shadow:var(--soft-shadow);
+    }
+    .message{
+      background:#dcf8c6;
+      border-radius:8px;
+      padding:14px;
+      margin-top:14px;
+      font-weight:700;
+      line-height:1.42;
+    }
+    .asset-row{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+    .asset-row span{height:72px;flex:1;border-radius:8px;background:#e6dccd;border:1px solid var(--line)}
+    .price-board{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:38px;
+      align-items:stretch;
+    }
+    .price-card{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:28px;
+      min-height:320px;
+      box-shadow:var(--soft-shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .price-card.featured{
+      background:#151514;
+      color:#fff;
+      transform:translateY(-14px);
+    }
+    .price-card small{color:var(--gold);font-weight:900;text-transform:uppercase}
+    .price-card strong{display:block;font-size:2.4rem;margin-top:20px}
+    .price-card p{color:var(--muted);font-weight:600;line-height:1.5;margin-top:14px}
+    .price-card.featured p{color:rgba(255,255,255,.68)}
+    .package-list{
+      display:grid;
+      gap:9px;
+      margin-top:20px;
+    }
+    .package-list span{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:.88rem;
+      font-weight:800;
+      line-height:1.35;
+    }
+    .package-list span:before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--gold);
+      flex:0 0 auto;
+    }
+    .price-card.featured .package-list span{color:rgba(255,255,255,.72)}
+    .module-costs{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .module-cost{
+      background:rgba(255,250,242,.72);
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:14px;
+      text-align:left;
+    }
+    .module-cost span{
+      display:block;
+      color:var(--muted);
+      font-size:.72rem;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .module-cost strong{
+      display:block;
+      margin-top:6px;
+      font-size:1.25rem;
+      color:var(--ink);
+    }
+    .total{
+      margin:34px auto 0;
+      display:inline-flex;
+      align-items:flex-end;
+      gap:18px;
+      background:#fffaf2;
+      border:1px solid rgba(198,149,75,.45);
+      border-radius:8px;
+      padding:22px 28px;
+      box-shadow:var(--shadow);
+    }
+    .total span{color:var(--muted);font-size:.78rem;font-weight:900;text-transform:uppercase}
+    .total strong{font-size:4.2rem;line-height:.9}
+    .scope-note{
+      margin-top:20px;
+      color:var(--muted);
+      line-height:1.5;
+      font-weight:600;
+    }
+    .future-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:18px;
+      margin-top:34px;
+    }
+    .future-card{
+      background:#fffaf2;
+      border:1px solid var(--line);
+      border-radius:8px;
+      min-height:260px;
+      padding:24px;
+      box-shadow:var(--soft-shadow);
+    }
+    .tagcloud{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .tagcloud span{
+      background:rgba(255,250,242,.86);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 13px;
+      font-size:.8rem;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .closing{
+      background:
+        linear-gradient(145deg, rgba(198,149,75,.18), transparent 38%),
+        linear-gradient(180deg,#151514,#0e0f0e);
+      color:#fff;
+    }
+    .closing .browser{
+      width:min(780px,100%);
+      margin:36px auto 0;
+      box-shadow:0 30px 90px rgba(0,0,0,.38);
+    }
+    @media (max-width:980px){
+      h1{font-size:4.1rem}
+      h2{font-size:3.2rem}
+      section{padding:64px 22px 92px;align-items:flex-start}
+      .split,.split.flip,.hero-grid,.lead-lab,.sales-stage,.distribution-wall{grid-template-columns:1fr}
+      .hero-stage{min-height:760px}
+      .hero-browser{width:96%;left:0;top:0;transform:none}
+      .mini-phone{right:0;top:350px}
+      .lead-card{left:0;bottom:20px;width:min(340px,100%)}
+      .grid.two,.grid.three,.grid.four,.price-board,.future-grid,.doc-stack,.module-costs{grid-template-columns:1fr}
+      .hub-board{grid-template-columns:1fr}
+      .hub-center{min-height:360px}
+      .route-strip{grid-template-columns:1fr}
+      .episode-grid{grid-template-columns:1fr}
+      .web-modules,.site-grid{grid-template-columns:1fr}
+      .nav{display:none}
+      .total{align-items:flex-start;flex-direction:column}
+    }
+    @media (max-width:560px){
+      h1{font-size:3.05rem}
+      h2{font-size:2.35rem}
+      h3{font-size:1.35rem}
+      .lead{font-size:1.02rem}
+      .hero-stage{min-height:710px}
+      .mini-phone{width:205px;top:330px}
+      .phone-screen{min-height:380px}
+      .lead-card{bottom:10px}
+      .price-mini{grid-template-columns:1fr}
+      .route-step,.card,.price-card{padding:20px}
+      .vertical-stack{justify-content:flex-start;overflow:auto;padding-bottom:8px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*:before,*:after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition:none !important;
+      }
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <a href="#inicio">Inicio</a>
+  <a href="#ecosistema">Ecosistema</a>
+  <a href="#setup">Setup</a>
+  <a href="#web">Web</a>
+  <a href="#contenido">Contenido</a>
+  <a href="#assets">Assets</a>
+  <a href="#inversion">Inversión</a>
+  <a href="#cierre">Cierre</a>
+</nav>
+
+<main class="deck">
+
+<section id="inicio" class="dark">
+  <div class="inner hero-grid">
+    <div>
+      <div class="kicker reveal">Propuesta económica</div>
+      <h1 class="reveal" style="--d:.08s">Ecosistema digital para MKKO</h1>
+      <p class="lead reveal" style="--d:.16s">Un sistema visual, narrativo y comercial con la web como centro: contenido documental, materiales de venta y captación de prospectos calificados.</p>
+      <div class="eyebrow-row reveal" style="--d:.24s">
+        <span class="chip">Web</span>
+        <span class="chip">Documental</span>
+        <span class="chip">Leads</span>
+        <span class="chip">Ventas</span>
+      </div>
+    </div>
+    <div class="hero-stage reveal" style="--d:.12s">
+      <div class="browser hero-browser float slow">
+        <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"></span></div>
+        <div class="browser-body">
+          <div class="web-hero">
+            <div class="web-nav"><span></span><span></span><span></span></div>
+            <div class="web-title"></div>
+            <div class="web-copy"></div>
+          </div>
+          <div class="web-modules">
+            <div class="web-module"><b>Capacidades</b><span></span></div>
+            <div class="web-module"><b>Impacto</b><span></span></div>
+            <div class="web-module"><b>Contacto</b><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mini-phone float fast">
+        <div class="phone-screen">
+          <div class="phone-bar"></div>
+          <div class="reel-frame">
+            <div class="play">&#9658;</div>
+            <span class="caption-pill">Episodio 01</span>
+          </div>
+        </div>
+      </div>
+      <div class="lead-card float">
+        <b>Nuevo prospecto</b>
+        <strong>Retailer interesado</strong>
+        <div class="form-line"></div>
+        <div class="form-line short"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ecosistema" class="white">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <div class="kicker reveal">Sistema conectado</div>
+        <h2 class="reveal" style="--d:.08s">Todo gira alrededor de la web.</h2>
+        <p class="lead reveal" style="--d:.16s">Redes, videos, presentaciones y WhatsApp no funcionan como piezas aisladas. Cada activo empuja al usuario a conocer más, llegar a YouTube, visitar la web y dejar datos.</p>
+      </div>
+      <div class="hub-board reveal" style="--d:.18s">
+        <div class="hub-col">
+          <div class="hub-node float"><b>Redes</b><strong>Clips y posts</strong><p>Meta, LinkedIn, Shorts y Reels.</p></div>
+          <div class="hub-node float slow"><b>Ventas</b><strong>PDFs y decks</strong><p>Materiales compartibles por WhatsApp.</p></div>
+        </div>
+        <div class="hub-node hub-center">
+          <div class="browser">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"></span></div>
+            <div class="browser-body">
+              <div class="web-hero">
+                <div class="web-title"></div>
+                <div class="web-copy"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hub-col">
+          <div class="hub-node float fast"><b>YouTube</b><strong>Serie completa</strong><p>5 episodios documentales.</p></div>
+          <div class="hub-node float"><b>Leads</b><strong>Formulario</strong><p>Prefiltrado para ventas.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="route-strip">
+      <div class="route-step reveal" data-step="01"><h3>Descubrir</h3><p>La audiencia llega desde clips, posts, referencias o WhatsApp.</p></div>
+      <div class="route-step reveal" data-step="02" style="--d:.08s"><h3>Profundizar</h3><p>Los videos completos viven en YouTube como pieza central de confianza.</p></div>
+      <div class="route-step reveal" data-step="03" style="--d:.16s"><h3>Entender</h3><p>La web ordena capacidades, impacto, cultura y oferta comercial.</p></div>
+      <div class="route-step reveal" data-step="04" style="--d:.24s"><h3>Convertir</h3><p>El formulario captura datos útiles antes de contactar.</p></div>
+      <div class="route-step reveal" data-step="05" style="--d:.32s"><h3>Vender</h3><p>El equipo comercial recibe prospectos con mayor contexto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="soft">
+  <div class="inner split flip">
+    <div class="workshop-board reveal">
+      <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"></span></div>
+      <div class="workshop-grid" style="margin-top:16px">
+        <div class="sticky" style="--r:-2deg"><b>Stakeholders</b><span></span><span></span></div>
+        <div class="sticky" style="--r:2deg"><b>Procesos</b><span></span><span></span></div>
+        <div class="sticky" style="--r:1deg"><b>Impacto social</b><span></span><span></span></div>
+        <div class="sticky" style="--r:-1deg"><b>Ventas</b><span></span><span></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="kicker reveal">Fase 1</div>
+      <h2 class="reveal" style="--d:.08s">Setup estratégico e identidad base.</h2>
+      <p class="lead reveal" style="--d:.16s">Sesiones con personas clave para entender productos, procesos, diferenciales, operación y prioridades comerciales.</p>
+      <div class="grid two" style="margin-top:28px">
+        <div class="card reveal" style="--d:.22s"><span class="accent-line"></span><h3>Identidad narrativa</h3><p>Mensajes clave, tono, ejes editoriales y forma de contar la historia de MKKO.</p></div>
+        <div class="card reveal" style="--d:.3s"><span class="accent-line"></span><h3>Identidad visual</h3><p>Dirección estética, look &amp; feel y criterios para web, redes y ventas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="inner">
+    <div class="center">
+      <div class="kicker reveal">Documentos guía</div>
+      <h2 class="reveal" style="--d:.08s">La estética y el discurso quedan definidos antes de producir.</h2>
+    </div>
+    <div class="doc-stack">
+      <div class="doc-mock reveal">
+        <small>Documento 01</small>
+        <div class="doc-title"></div>
+        <div class="doc-lines"><span></span><span></span><span></span></div>
+        <div class="tagcloud"><span>Cultura</span><span>Procesos</span><span>Impacto</span></div>
+      </div>
+      <div class="doc-mock reveal" style="--d:.12s">
+        <small>Documento 02</small>
+        <div class="doc-title" style="background:#316f73"></div>
+        <div class="doc-lines"><span></span><span></span><span></span></div>
+        <div class="swatches"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="web" class="green">
+  <div class="inner split">
+    <div>
+      <div class="kicker reveal">Fase 2A</div>
+      <h2 class="reveal" style="--d:.08s">Sitio web 0 a 100, diseñado para verse y vender mejor.</h2>
+      <p class="lead reveal" style="--d:.16s">Una experiencia moderna, visual, interactiva, con poco texto y un journey enfocado en explicar el alcance completo de MKKO.</p>
+      <div class="grid three" style="margin-top:28px">
+        <div class="card reveal" style="--d:.22s"><h3>UX / UI</h3><p>Estructura, narrativa visual y experiencia responsive.</p></div>
+        <div class="card reveal" style="--d:.3s"><h3>Desarrollo</h3><p>Construcción completa del sitio y publicación técnica.</p></div>
+        <div class="card reveal" style="--d:.38s"><h3>Conversión</h3><p>Formulario breve para prefiltrar prospectos comerciales.</p></div>
+      </div>
+    </div>
+    <div class="browser large-browser reveal" style="--d:.18s">
+      <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"></span></div>
+      <div class="browser-body">
+        <div class="web-hero">
+          <div class="web-nav"><span></span><span></span><span></span></div>
+          <div class="web-title"></div>
+          <div class="web-copy"></div>
+        </div>
+        <div class="site-grid">
+          <div class="site-panel dark-panel"><h3>Capacidades MKKO</h3><p style="color:rgba(255,255,255,.68);margin-top:12px">Productos, maquila, logística, calidad y alcance comercial.</p></div>
+          <div class="form-mock">
+            <b>Contacto comercial</b>
+            <div class="input-mock"></div>
+            <div class="input-mock"></div>
+            <div class="input-mock short"></div>
+            <div class="button-mock"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="inner lead-lab">
+    <div class="form-mock reveal">
+      <div class="kicker">Formulario inteligente</div>
+      <h3>Preguntas que ayudan a ventas.</h3>
+      <div class="input-mock"></div>
+      <div class="input-mock"></div>
+      <div class="input-mock"></div>
+      <div class="input-mock short"></div>
+      <div class="button-mock"></div>
+    </div>
+    <div>
+      <div class="kicker reveal">Prefiltrado</div>
+      <h2 class="reveal" style="--d:.08s">Más contexto antes de la primera llamada.</h2>
+      <p class="lead reveal" style="--d:.16s">El sitio no solo recibe tráfico. Lo convierte en información útil: tipo de cliente, necesidad, volumen, interés y datos de contacto.</p>
+      <div class="queue" style="margin-top:28px">
+        <div class="queue-item reveal" style="--d:.22s"><span class="avatar"></span><div><b>Mayorista</b><span>Busca volumen y catálogo</span></div><strong class="score">Alto</strong></div>
+        <div class="queue-item reveal" style="--d:.3s"><span class="avatar"></span><div><b>Retailer</b><span>Interés en productos e impacto</span></div><strong class="score">Medio</strong></div>
+        <div class="queue-item reveal" style="--d:.38s"><span class="avatar"></span><div><b>Alianza</b><span>Colaboración comercial</span></div><strong class="score">Nuevo</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contenido" class="dark">
+  <div class="inner">
+    <div class="center">
+      <div class="kicker reveal">Fase 2B</div>
+      <h2 class="reveal" style="--d:.08s">Serie documental como motor de contenido.</h2>
+      <p class="lead reveal" style="--d:.16s">5 episodios de entrevistas de 2 a 5 minutos con colaboradores, directivos, gerencia y stakeholders.</p>
+    </div>
+    <div class="episode-grid">
+      <div class="episode reveal"><div class="play">&#9658;</div><small>Ep. 01</small><strong>Cultura que se vive</strong><span>Colaboradores y ambiente interno.</span></div>
+      <div class="episode reveal" style="--d:.06s"><div class="play">&#9658;</div><small>Ep. 02</small><strong>Procesos inclusivos</strong><span>Cómo se construye impacto desde operación.</span></div>
+      <div class="episode reveal" style="--d:.12s"><div class="play">&#9658;</div><small>Ep. 03</small><strong>Historias de equipo</strong><span>Testimonios de empleados.</span></div>
+      <div class="episode reveal" style="--d:.18s"><div class="play">&#9658;</div><small>Ep. 04</small><strong>Visión directiva</strong><span>Stakeholders, gerencia y liderazgo.</span></div>
+      <div class="episode reveal" style="--d:.24s"><div class="play">&#9658;</div><small>Ep. 05</small><strong>Impacto comercial</strong><span>Socios, alianzas y futuro.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <div class="kicker reveal">Distribución circular</div>
+        <h2 class="reveal" style="--d:.08s">Un video completo genera muchas piezas.</h2>
+        <p class="lead reveal" style="--d:.16s">Los clips cortos no son relleno. Son entradas al episodio completo en YouTube, y desde YouTube empujamos a la web.</p>
+      </div>
+      <div class="youtube-mock reveal" style="--d:.18s">
+        <div class="youtube-screen">
+          <div class="play">&#9658;</div>
+          <div class="video-progress"></div>
+        </div>
+        <div class="thumb-row"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="distribution-wall">
+      <div class="vertical-stack reveal">
+        <div class="vertical" style="--y:18px"><div class="reel-frame"><div class="play">&#9658;</div><span class="caption-pill">10s</span></div></div>
+        <div class="vertical" style="--y:-10px"><div class="reel-frame"><div class="play">&#9658;</div><span class="caption-pill">15s</span></div></div>
+        <div class="vertical" style="--y:12px"><div class="reel-frame"><div class="play">&#9658;</div><span class="caption-pill">20s</span></div></div>
+      </div>
+      <div class="card reveal" style="--d:.12s">
+        <span class="accent-line"></span>
+        <h3>Derivados por episodio</h3>
+        <p>Clips horizontales reducidos, clips verticales para YouTube Shorts, Facebook Reels e Instagram Reels, más posts de texto para LinkedIn.</p>
+        <div class="tagcloud"><span>Shorts</span><span>Reels</span><span>LinkedIn</span><span>YouTube</span></div>
+      </div>
+      <div class="linkedin-post reveal" style="--d:.2s">
+        <div class="post-head"><span class="post-logo"></span><div><b>MKKO</b><p style="margin-top:3px;color:var(--muted);font-weight:700">Cultura, inclusión e impacto</p></div></div>
+        <div class="post-lines"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="assets" class="white">
+  <div class="inner sales-stage">
+    <div>
+      <div class="kicker reveal">Materiales de venta</div>
+      <h2 class="reveal" style="--d:.08s">Assets que ventas sí puede usar.</h2>
+      <p class="lead reveal" style="--d:.16s">Presentaciones, brochures y videos cortos alineados a la nueva estética para explicar el alcance de MKKO y compartir fácilmente por WhatsApp.</p>
+      <div class="whatsapp-card reveal" style="--d:.24s">
+        <b>Mensaje comercial</b>
+        <div class="message">Te comparto una presentación breve y un video para conocer el alcance de MKKO.</div>
+        <div class="asset-row"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="deck-mock reveal float slow" style="--d:.18s">
+      <div class="slide-page">
+        <div class="bar"></div>
+        <div class="title"></div>
+        <div class="doc-lines"><span></span><span></span><span></span></div>
+        <div class="media"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="inner">
+    <div class="center">
+      <div class="kicker reveal">Alcance y escalabilidad</div>
+      <h2 class="reveal" style="--d:.08s">Esta fase deja lista la base para crecer.</h2>
+    </div>
+    <div class="future-grid">
+      <div class="future-card reveal">
+        <h3>Incluido</h3>
+        <p class="lead" style="font-size:1rem">Dirección estratégica, diseño, desarrollo web, producción documental, derivados sociales y materiales comerciales.</p>
+      </div>
+      <div class="future-card reveal" style="--d:.1s">
+        <h3>No incluido</h3>
+        <p class="lead" style="font-size:1rem">Ecommerce, pauta digital, compra de medios, CRM avanzado, automatizaciones y lead nurturing.</p>
+      </div>
+      <div class="future-card reveal" style="--d:.2s">
+        <h3>Futuro</h3>
+        <div class="tagcloud"><span>Ecommerce B2B</span><span>Ecommerce B2C</span><span>CRM</span><span>Remarketing</span><span>Dashboards</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inversion" class="green">
+  <div class="inner center">
+    <div class="kicker reveal">Inversión</div>
+    <h2 class="reveal" style="--d:.08s">Tres formas de arrancar con MKKO.</h2>
+    <p class="lead reveal" style="--d:.16s">Los paquetes están pensados para que el cliente pueda avanzar por etapas, con mejor costo que contratando cada módulo por separado.</p>
+    <div class="price-board">
+      <div class="price-card reveal">
+        <div>
+          <small>Paquete 01</small>
+          <h3>Web esencial</h3>
+          <strong>$40,000</strong>
+          <p>Ideal para arrancar con una base digital clara, funcional y orientada a captación.</p>
+          <div class="package-list">
+            <span>Entrevistas iniciales para conocer la operación</span>
+            <span>Web sencilla y funcional</span>
+            <span>Formulario básico de contacto</span>
+            <span>No incluye identidad narrativa ni visual</span>
+          </div>
+        </div>
+        <span class="chip">Entrada</span>
+      </div>
+      <div class="price-card reveal" style="--d:.1s">
+        <div>
+          <small>Paquete 02</small>
+          <h3>Web estratégica</h3>
+          <strong>$55,000</strong>
+          <p>Ideal para construir una presencia más sólida, con narrativa, estética y una web más completa.</p>
+          <div class="package-list">
+            <span>Todo lo del Paquete 01</span>
+            <span>Documento de identidad narrativa</span>
+            <span>Documento de identidad visual</span>
+            <span>Web más completa y mejor estructurada</span>
+            <span>Formulario de prefiltrado comercial</span>
+          </div>
+        </div>
+        <span class="chip">Mejor base</span>
+      </div>
+      <div class="price-card featured reveal" style="--d:.2s">
+        <div>
+          <small>Paquete 03 recomendado</small>
+          <h3>Ecosistema integral</h3>
+          <strong>$85,000</strong>
+          <p>Ideal para lanzar el sistema completo: web, contenido documental, distribución social y activos de venta.</p>
+          <div class="package-list">
+            <span>Todo lo del Paquete 02</span>
+            <span>Serie documental de 5 episodios</span>
+            <span>Clips para Shorts, Reels y LinkedIn</span>
+            <span>Assets de venta y materiales compartibles</span>
+          </div>
+        </div>
+        <span class="chip">Más completo</span>
+      </div>
+    </div>
+    <div class="module-costs reveal" style="--d:.28s">
+      <div class="module-cost"><span>Costo individual</span><strong>Setup + identidad: $25,000</strong></div>
+      <div class="module-cost"><span>Costo individual</span><strong>Web: $40,000</strong></div>
+      <div class="module-cost"><span>Costo individual</span><strong>Contenido: $35,000</strong></div>
+    </div>
+    <p class="scope-note reveal" style="--d:.34s">Precios en MXN + IVA. Contratando por separado, el ecosistema completo suma $100,000; en paquete queda en $85,000. La recomendación es el Paquete 03 porque mantiene una sola narrativa, estética y lógica de conversión en todo el ecosistema.</p>
+  </div>
+</section>
+
+<section id="cierre" class="closing">
+  <div class="inner center">
+    <div class="kicker reveal">Cierre</div>
+    <h2 class="reveal" style="--d:.08s">MKKO se verá más clara, moderna y útil para ventas.</h2>
+    <p class="lead reveal" style="--d:.16s">La propuesta concentra lo necesario para comunicar mejor la empresa, generar confianza y convertir interés en oportunidades comerciales.</p>
+    <div class="browser reveal" style="--d:.24s">
+      <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"></span></div>
+      <div class="browser-body">
+        <div class="web-hero">
+          <div class="web-title"></div>
+          <div class="web-copy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const progress = document.getElementById('progress');
+  function updateProgress(){
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = height > 0 ? (scrollTop / height) * 100 : 0;
+    progress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.16});
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+</body>
+</html>
